@@ -173,10 +173,13 @@
     lb.setAttribute("role", "dialog");
     lb.setAttribute("aria-modal", "true");
     lb.setAttribute("data-lenis-prevent", "");
-    lb.innerHTML = `<div class="lb-bar"><span class="lb-count"></span><button type="button" class="lb-close" aria-label="Close">×</button></div>
-      <button type="button" class="lb-prev" aria-label="Previous">‹</button><button type="button" class="lb-next" aria-label="Next">›</button>
+    const L = ({ el: { Close: "Κλείσιμο", Previous: "Προηγούμενη", Next: "Επόμενη", "Zoom out": "Σμίκρυνση", "Zoom in": "Μεγέθυνση", "Fit to screen": "Προσαρμογή στην οθόνη", Download: "Λήψη" },
+                 ru: { Close: "Закрыть", Previous: "Назад", Next: "Вперёд", "Zoom out": "Уменьшить", "Zoom in": "Увеличить", "Fit to screen": "По размеру экрана", Download: "Скачать" } })[document.documentElement.lang] || {};
+    const t = w => L[w] || w;
+    lb.innerHTML = `<div class="lb-bar"><span class="lb-count"></span><button type="button" class="lb-close" aria-label="${t("Close")}">×</button></div>
+      <button type="button" class="lb-prev" aria-label="${t("Previous")}">‹</button><button type="button" class="lb-next" aria-label="${t("Next")}">›</button>
       <div class="lb-stage"><img alt=""></div>
-      <div class="lb-tools"><button type="button" class="lb-out" aria-label="Zoom out">−</button><span class="lb-pct">100%</span><button type="button" class="lb-in" aria-label="Zoom in">+</button><button type="button" class="lb-fit" aria-label="Fit to screen">⤢</button><a class="lb-dl" download>Download</a></div>`;
+      <div class="lb-tools"><button type="button" class="lb-out" aria-label="${t("Zoom out")}">−</button><span class="lb-pct">100%</span><button type="button" class="lb-in" aria-label="${t("Zoom in")}">+</button><button type="button" class="lb-fit" aria-label="${t("Fit to screen")}">⤢</button><a class="lb-dl" download>${t("Download")}</a></div>`;
     document.body.appendChild(lb);
     const img = $("img", lb), stage = $(".lb-stage", lb), pct = $(".lb-pct", lb), count = $(".lb-count", lb), dl = $(".lb-dl", lb);
     let set = [], i = 0, z = 1, x = 0, y = 0;
