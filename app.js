@@ -141,18 +141,25 @@
   // ---------- Projects listing: filter by availability and location ----------
   $$("[data-listing]").forEach(sec => {
     const btns = $$(".lfilter button", sec), cards = $$(".lcard", sec), count = $(".lf-count b", sec), empty = $(".lf-empty", sec);
-    const f = { state: "all", city: "all" };
-    btns.forEach(b => b.addEventListener("click", () => {
-      f[b.dataset.g] = b.dataset.v;
-      btns.forEach(x => { if (x.dataset.g === b.dataset.g) x.classList.toggle("on", x === b); });
+    const f = { state: "all", city: "all" }, grid = $(".lgrid", sec), rows = +sec.dataset.rows || 0;
+    // home page: only the first rows show (as many cards as columns x rows), the rest is on /projects/
+    const cap = () => rows ? Math.max(3, rows * getComputedStyle(grid).gridTemplateColumns.split(" ").length) : Infinity;
+    const apply = () => {
       let n = 0;
+      const max = cap();
       cards.forEach(c => {
         const show = (f.state === "all" || c.dataset.state === f.state) && (f.city === "all" || c.dataset.city === f.city);
-        c.hidden = !show; n += show ? 1 : 0;
+        c.hidden = !show || n >= max; n += show ? 1 : 0;
       });
       count.textContent = n; empty.hidden = n > 0;
       window.ScrollTrigger?.refresh();
+    };
+    btns.forEach(b => b.addEventListener("click", () => {
+      f[b.dataset.g] = b.dataset.v;
+      btns.forEach(x => { if (x.dataset.g === b.dataset.g) x.classList.toggle("on", x === b); });
+      apply();
     }));
+    if (rows) { apply(); let w = innerWidth; addEventListener("resize", () => { if (innerWidth !== w) { w = innerWidth; apply(); } }); }
   });
 
   // ---------- News & Articles filter ----------
@@ -302,7 +309,7 @@
       gsap.to(o, {
         v: end, duration: 1.8, ease: "power2.out",
         scrollTrigger: { trigger: el, start: "top 90%", once: true },
-        onUpdate: () => (el.textContent = Math.round(o.v))
+        onUpdate: () => (el.textContent = (el.dataset.prefix || "") + Math.round(o.v) + (el.dataset.suffix || ""))
       });
     });
 
