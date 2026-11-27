@@ -17,8 +17,15 @@
     const open = toggle.getAttribute("aria-expanded") !== "true";
     toggle.setAttribute("aria-expanded", open);
     list.classList.toggle("open", open);
+    // the header's blur/slide would trap the full-screen menu inside the header strip
+    $(".site-header")?.classList.toggle("menu-open", open);
     document.body.style.overflow = open ? "hidden" : "";
+    open ? window.__lenis?.stop() : window.__lenis?.start();
   });
+  // a tap on a menu link closes the menu
+  $$("#nav-list a").forEach(a => a.addEventListener("click", () => {
+    if (toggle?.getAttribute("aria-expanded") === "true") toggle.click();
+  }));
 
   // ---------- Header: solid after the first screen, hides while scrolling down ----------
   const header = $(".site-header");
