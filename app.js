@@ -131,6 +131,23 @@
     setTimeout(() => { if (!started) { started = true; d.classList.add("done"); } }, 2500);
   });
 
+  // ---------- Projects listing: filter by availability and location ----------
+  $$("[data-listing]").forEach(sec => {
+    const btns = $$(".lfilter button", sec), cards = $$(".lcard", sec), count = $(".lf-count b", sec), empty = $(".lf-empty", sec);
+    const f = { state: "all", city: "all" };
+    btns.forEach(b => b.addEventListener("click", () => {
+      f[b.dataset.g] = b.dataset.v;
+      btns.forEach(x => { if (x.dataset.g === b.dataset.g) x.classList.toggle("on", x === b); });
+      let n = 0;
+      cards.forEach(c => {
+        const show = (f.state === "all" || c.dataset.state === f.state) && (f.city === "all" || c.dataset.city === f.city);
+        c.hidden = !show; n += show ? 1 : 0;
+      });
+      count.textContent = n; empty.hidden = n > 0;
+      window.ScrollTrigger?.refresh();
+    }));
+  });
+
   // ---------- News & Articles filter ----------
   $$("[data-filter]").forEach(nav => {
     const btns = $$("button", nav), cards = $$(".post-card[data-cat]");
@@ -438,14 +455,14 @@
     if (fin) {
       const art = $(".finale-art", fin);
       const paint = p => {
-        const f = range(p, .45, .95) * 5, k = Math.floor(f);
+        const f = range(p, .35, .9) * 5, k = Math.floor(f);
         const fill = k >= 5 ? 0 : 100 - (k + ease(f - k)) * 20;
-        art.style.setProperty("--draw", range(p, 0, .45) * 100 + "%");
+        art.style.setProperty("--draw", range(p, 0, .35) * 100 + "%");
         art.style.setProperty("--fill", fill + "%");
-        art.style.setProperty("--lo", 1 - range(p, .85, 1) * .75);
+        art.style.setProperty("--lo", 1 - range(p, .8, 1) * .75);
       };
       paint(0);
-      ScrollTrigger.create({ trigger: art, start: "top 85%", end: "bottom 30%", scrub: true, onUpdate: self => paint(self.progress) });
+      ScrollTrigger.create({ trigger: art, start: "top 95%", end: "center 55%", scrub: true, onUpdate: self => paint(self.progress) });
     }
 
     // services stack: earlier cards shrink back as the next one arrives
