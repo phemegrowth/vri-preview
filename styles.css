@@ -880,3 +880,28 @@ h3 { font-weight: 600; }
 .film-title { font-weight: 700; font-size: clamp(42px, 7vw, 124px); letter-spacing: -.025em; line-height: 1; }
 .proof .reality-grid h3, .ipl-grid h3, .pcard-name, .post-card-title, .sx-list span strong { font-weight: 600; }
 .lf-more { margin: 40px 0 0; text-align: center; }
+
+/* Coming soon cards and the "+7 in acquisition" card (company profile, Dec 2026) */
+.lcard-soon { cursor: default; }
+.lcard-soon:hover { box-shadow: none; transform: none; }
+.lc-soon-img { display: grid; place-items: center; aspect-ratio: 4 / 3; background:
+  repeating-linear-gradient(-52deg, rgba(255,190,0,.08) 0 2px, transparent 2px 22px), var(--ink); }
+.lc-soon-img b { font-size: clamp(70px, 8vw, 120px); font-weight: 800; color: var(--gold); letter-spacing: -.04em; line-height: 1; }
+.lc-soon { background: var(--paper); color: var(--ink); }
+.lcard-more { justify-content: flex-end; gap: 8px; padding: 28px; background: var(--gold); color: var(--ink); min-height: 280px; cursor: default; }
+.lcard-more:hover { box-shadow: none; transform: none; }
+.lcard-more b { font-size: clamp(70px, 8vw, 120px); font-weight: 800; letter-spacing: -.04em; line-height: .9; }
+.lcard-more span { font-size: 24px; font-weight: 700; line-height: 1.15; max-width: 12ch; }
+.lcard-more em { font-style: normal; font-size: 15px; }
+.schemes { padding: clamp(70px, 8vw, 120px) 0; background: var(--paper); }
+.schemes-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px 70px; align-items: center; }
+.schemes-lede { font-size: 18px; font-weight: 300; max-width: 42ch; margin: 0; }
+.schemes-eq { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; background: #fff; border: 1px solid var(--stone); border-radius: var(--r-card); padding: 28px; }
+.sch-col h3 { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-deep); margin: 0 0 14px; }
+.sch-col span { display: flex; align-items: center; gap: 10px; font-weight: 600; margin-top: 10px; }
+.sch-col i { width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(0,0,0,.12); }
+.sch-op { font-size: 30px; color: var(--gold); font-weight: 700; }
+.sch-total { background: var(--ink); color: var(--paper); border-radius: var(--r-card); padding: 18px 24px; }
+.sch-total b { display: block; font-size: 64px; line-height: 1; color: var(--gold); font-weight: 800; }
+.sch-total span { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; }
+@media (max-width: 900px) { .schemes-grid { grid-template-columns: 1fr; } .schemes-eq { justify-content: space-between; gap: 16px; padding: 22px; } }

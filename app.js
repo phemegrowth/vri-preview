@@ -148,8 +148,8 @@
       let n = 0;
       const max = cap();
       cards.forEach(c => {
-        const show = (f.state === "all" || c.dataset.state === f.state) && (f.city === "all" || c.dataset.city === f.city);
-        c.hidden = !show || n >= max; n += show ? 1 : 0;
+        const show = (f.state === "all" || c.dataset.state === f.state) && (f.city === "all" || c.dataset.city.split(" ").includes(f.city));
+        c.hidden = !show || n >= max; n += show && !c.classList.contains("lcard-more") ? 1 : 0;
       });
       count.textContent = n; empty.hidden = n > 0;
       window.ScrollTrigger?.refresh();
